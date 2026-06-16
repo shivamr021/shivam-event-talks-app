@@ -29,6 +29,15 @@
             </div>
             
             <div class="actions-area">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="theme-checkbox" title="Toggle Dark/Light Mode">
+                        <input type="checkbox" id="theme-checkbox" />
+                        <div class="slider round">
+                            <i class="fa-solid fa-moon icon-moon"></i>
+                            <i class="fa-solid fa-sun icon-sun"></i>
+                        </div>
+                    </label>
+                </div>
                 <div class="cache-status-container">
                     <span id="cache-indicator" class="cache-badge">
                         <i class="fa-solid fa-circle"></i> <span id="cache-status-text">Loading...</span>
@@ -67,12 +76,17 @@
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
                 <input type="text" id="search-input" placeholder="Search release notes (e.g. Gemini, partition, JSON)...">
             </div>
-            <div class="filter-pills" id="filter-container">
-                <button class="filter-pill active" data-filter="all">All</button>
-                <button class="filter-pill" data-filter="Feature"><i class="fa-solid fa-star"></i> Features</button>
-                <button class="filter-pill" data-filter="Issue"><i class="fa-solid fa-circle-exclamation"></i> Issues</button>
-                <button class="filter-pill" data-filter="Deprecation"><i class="fa-solid fa-ban"></i> Deprecations</button>
-                <button class="filter-pill" data-filter="Other"><i class="fa-solid fa-circle-info"></i> Others</button>
+            <div class="controls-row">
+                <div class="filter-pills" id="filter-container">
+                    <button class="filter-pill active" data-filter="all">All</button>
+                    <button class="filter-pill" data-filter="Feature"><i class="fa-solid fa-star"></i> Features</button>
+                    <button class="filter-pill" data-filter="Issue"><i class="fa-solid fa-circle-exclamation"></i> Issues</button>
+                    <button class="filter-pill" data-filter="Deprecation"><i class="fa-solid fa-ban"></i> Deprecations</button>
+                    <button class="filter-pill" data-filter="Other"><i class="fa-solid fa-circle-info"></i> Others</button>
+                </div>
+                <button id="export-csv-btn" class="btn btn-secondary btn-sm" title="Export current filtered view to CSV file">
+                    <i class="fa-solid fa-file-csv"></i> <span>Export CSV</span>
+                </button>
             </div>
         </section>
 

@@ -212,6 +212,9 @@ function renderReleases() {
                     <a href="${release.link}" target="_blank" class="action-btn" title="View Official Release Notes">
                         <i class="fa-solid fa-up-right-from-square"></i>
                     </a>
+                    <button class="action-btn btn-copy-card-action" data-id="${release.id}" title="Copy Release Notes to Clipboard">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
                     <button class="action-btn btn-tweet-action" data-id="${release.id}" title="Compose and Tweet this update">
                         <i class="fa-brands fa-x-twitter"></i>
                     </button>
@@ -229,6 +232,14 @@ function renderReleases() {
         btn.addEventListener('click', () => {
             const releaseId = btn.getAttribute('data-id');
             openTweetComposer(releaseId);
+        });
+    });
+
+    // Attach click events to the dynamic copy buttons
+    container.querySelectorAll('.btn-copy-card-action').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const releaseId = btn.getAttribute('data-id');
+            copyCardToClipboard(releaseId, btn);
         });
     });
 }
@@ -333,6 +344,69 @@ function updateCharCount() {
     }
 }
 
+// Copy Release Card plainText to Clipboard
+async function copyCardToClipboard(releaseId, btn) {
+    const release = state.allReleases.find(r => r.id === releaseId);
+    if (!release) return;
+    
+    const textToCopy = `BigQuery Release (${release.date}) - ${release.type}\n\n${release.plainText}\n\nRead more: ${release.link}`;
+    try {
+        await navigator.clipboard.writeText(textToCopy);
+        showToast('Copied release to clipboard!');
+        
+        // Visual feedback micro-animation on the button
+        const icon = btn.querySelector('i');
+        icon.className = 'fa-solid fa-check';
+        icon.style.color = 'var(--color-feature)';
+        
+        setTimeout(() => {
+            icon.className = 'fa-regular fa-copy';
+            icon.style.color = '';
+        }, 1500);
+    } catch (err) {
+        showToast('Failed to copy to clipboard.');
+    }
+}
+
+// Export releases in filtered view to CSV file
+function exportToCSV() {
+    const dataToExport = state.filteredReleases.length > 0 ? state.filteredReleases : state.allReleases;
+    if (dataToExport.length === 0) {
+        showToast('No releases available to export.');
+        return;
+    }
+    
+    const headers = ['Date', 'Type', 'Link', 'Content'];
+    const rows = dataToExport.map(r => {
+        const escapeCSV = (text) => {
+            if (text === null || text === undefined) return '';
+            const stringified = String(text);
+            return '"' + stringified.replace(/"/g, '""').trim() + '"';
+        };
+        return [
+            escapeCSV(r.date),
+            escapeCSV(r.type),
+            escapeCSV(r.link),
+            escapeCSV(r.plainText)
+        ].join(',');
+    });
+    
+    const csvContent = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    
+    const timestamp = new Date().toISOString().split('T')[0];
+    link.setAttribute('href', url);
+    link.setAttribute('download', `bigquery_releases_${timestamp}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    showToast(`Exported ${dataToExport.length} updates to CSV!`);
+}
+
 // Setup Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Initial Feed Fetch
@@ -401,4 +475,35 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
         window.open(url, '_blank');
     });
+
+    // 10. Export to CSV click listener
+    const exportBtn = document.getElementById('export-csv-btn');
+    if (exportBtn) {
+        exportBtn.addEventListener('click', exportToCSV);
+    }
+
+    // 11. Theme switch change listener & initialization
+    const themeCheckbox = document.getElementById('theme-checkbox');
+    const savedTheme = localStorage.getItem('theme');
+    
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-theme');
+        if (themeCheckbox) {
+            themeCheckbox.checked = true;
+        }
+    }
+    
+    if (themeCheckbox) {
+        themeCheckbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                document.body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+                showToast('Light theme enabled');
+            } else {
+                document.body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+                showToast('Dark theme enabled');
+            }
+        });
+    }
 });

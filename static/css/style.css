@@ -874,3 +874,273 @@ footer a:hover {
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.2);
 }
+
+/* New Controls Row Styling */
+.controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.btn-sm {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+/* Theme Switch UI */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    margin-right: 0.5rem;
+}
+
+.theme-switch {
+    display: inline-block;
+    height: 30px;
+    position: relative;
+    width: 56px;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.slider {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: all var(--transition-normal);
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7px;
+}
+
+.slider:before {
+    background-color: #ffffff;
+    bottom: 3px;
+    content: "";
+    height: 22px;
+    left: 3px;
+    position: absolute;
+    transition: all var(--transition-normal);
+    width: 22px;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+input:checked + .slider {
+    background-color: #6366f1;
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider i {
+    font-size: 0.75rem;
+    z-index: 1;
+    transition: opacity var(--transition-fast);
+}
+
+.slider .icon-moon {
+    color: #a5b4fc;
+}
+
+.slider .icon-sun {
+    color: #f59e0b;
+    opacity: 0.3;
+}
+
+input:checked + .slider .icon-moon {
+    opacity: 0.3;
+}
+
+input:checked + .slider .icon-sun {
+    opacity: 1;
+}
+
+/* ==========================================
+   LIGHT MODE STYLING & VARIABLE OVERRIDES
+   ========================================== */
+body.light-theme {
+    --bg-dark: #f8fafc;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-border-hover: rgba(99, 102, 241, 0.25);
+    
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-link: #0284c7;
+    
+    background-image: radial-gradient(rgba(0, 0, 0, 0.01) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Light Theme Component Tweaks */
+body.light-theme h1 {
+    background: linear-gradient(135deg, #0f172a 30%, #4338ca 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.light-theme .stat-value {
+    background: linear-gradient(135deg, #0f172a 50%, #475569 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.light-theme .stat-item:not(:last-child)::after {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme #search-input {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.12);
+    color: var(--text-main);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+body.light-theme #search-input:focus {
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+body.light-theme .filter-pill {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .filter-pill:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .filter-pill.active {
+    background: rgba(99, 102, 241, 0.08);
+    border-color: rgba(99, 102, 241, 0.3);
+    color: #4f46e5;
+}
+
+body.light-theme .cache-badge {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .btn-secondary {
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: var(--text-main);
+}
+
+body.light-theme .btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+body.light-theme .note-body {
+    color: #1e293b;
+}
+
+body.light-theme .note-body code {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.08);
+    color: #0f172a;
+}
+
+body.light-theme .action-btn {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .action-btn:hover {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--text-main);
+}
+
+body.light-theme .action-btn.btn-tweet-action:hover {
+    background: #0f1419;
+    color: #ffffff;
+    border-color: #0f1419;
+}
+
+body.light-theme .modal-overlay {
+    background: rgba(241, 245, 249, 0.85);
+}
+
+body.light-theme .modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .modal-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .note-context-preview {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .template-btn {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .template-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .template-btn.active {
+    background: rgba(99, 102, 241, 0.08);
+    border-color: rgba(99, 102, 241, 0.3);
+    color: #4f46e5;
+}
+
+body.light-theme .tweet-editor textarea {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+body.light-theme .tweet-editor textarea:focus {
+    border-color: #6366f1;
+}
+
+body.light-theme .glow-bg {
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.06) 0%, rgba(217, 70, 239, 0.02) 50%, transparent 80%);
+}
+
+body.light-theme footer {
+    border-top-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+body.light-theme ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+body.light-theme .slider {
+    background-color: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .slider:before {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
